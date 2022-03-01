@@ -1,3 +1,3 @@
-Welcome to the CEN5035Project wiki!
+# Attorney Manager
 
-This will be software for attorneys.
+Welcome to the CEN5035Project wiki! Here you will be abele to find all the information needed to use our product as an attorney, client, and developer. Attorney Manager is a software with the goal of making the contract lifecycle easy and simple for both the attorney and the client. As an attorney you will be able to store all of your contracts in our secure database. Attorneys will be able to find their contracts with a simple search. Adding new contracts to your database will also be simple requiring only a few clicks. Clients will be able to log in and view the contracts they are involved in as well and be able to send messages to their attorneys. For the developers out there our API will be easy and simple to use with all information here.
