@@ -38,7 +38,7 @@ Or
 `"No session found", http.StatusNotFound`
 
 ## HandleRegister()
-HandleRegister() handles registering a new user. The function does not take any parameters and, expects a HTTP POST request. The request is expected to have a body that contains `userRegister` json object. The function does not return anything, but send an error message with either a `"Registration successfull"` message, or a `"Registration Failure"` message. The function hashes the given password with Bycrypt and stores an entry for the new user in the user_database database, using Gorm. The data is stored in the user table with the columns name, email, username, and hash. The format for this data can be seen in the `User` struct. The response is an error message either stating a failure or a success for registration.
+HandleRegister() handles registering a new user. The function does not take any parameters and, expects a HTTP POST request. The request is expected to have a body that contains `userRegister` json object. The function does not return anything, but send an error message with either a `"Registration successfull"` message, or a `"Registration Failure"` message. The function hashes the given password with Bycrypt and stores an entry for the new user in the user_database database located in the `backend/data` directory, using Gorm. The data is stored in the user table with the columns name, email, username, and hash. The format for this data can be seen in the `User` struct. The response is an error message either stating a failure or a success for registration.
 #### Endpoint URL
 `/api/create-account`
 #### Request Body
@@ -61,8 +61,27 @@ Or
 The contract package includes methods that handle getting, creating, deleting, searching, and editing contracts. All of these methods will be able to be found in the the contract.go file located in the `/backend/src/_contract directory`. The storage of the contract databases is managed with Gorm.
 
 ## HandleGetContract()
-HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a `Contract` json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search.
+HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a `Contract` json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
 #### Endpoint URL
 `/api/get-contract`
-### Query Parameters
-Currently the query searches for contracts owned by the attorney with atternyID and 
+#### Query Parameters
+Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `attorneyID`.
+`/api/get-contract?attorneyID=<name/ID of attorney>&cotractID=<contract ID>'
+#### Response Body
+The response will be in the form of a `Contract` json object.
+```
+{
+ContractID: "contract_ID",
+ContractType: "contract_type",
+DateCreated: "date_created",
+TerminationDate: "termination_date",
+ValidSigniture: "valid_signiture",
+PaymentType: "payment_type",
+AmountPaid: "amount_paid",
+AmountOwed: "amount_owed",
+AttorneyName: "attorney_name",
+AttorneyID: "attorney_ID",
+ClientName: "client_name",
+ClientID: "client_ID"
+}
+```
