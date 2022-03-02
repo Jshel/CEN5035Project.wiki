@@ -10,11 +10,11 @@ InitAuth() is used to initialize the database for storing the users. The functio
 * debugSQL opens a new database for debugging.
 
 ## HandleLogin()
-HandleLogin() handles a login request. The function does not take any parameters but handles a HTTP POST request. The function des not return anything, but sends either a success message or an error as a http response. The request is expected to have a `userLogin` json object as the body. After checking the request body, the function checks to see if the user is in the database with [Gorm](https://github.com/go-gorm/gorm). If the user is in the database the given password from the request body is hashed, with [Bcrypt](https://pkg.go.dev/golang.org/x/crypto/bcrypt), and compared to the stored hash in the database. If the hashes match the user is logged in and assigned a new session cookie with [Gorilla/sessions](https://github.com/gorilla/sessions).
+HandleLogin() handles a login request. The function does not take any parameters but handles a HTTP POST request. The function des not return anything, but sends either a success message or an error as a http response. The request is expected to have a [userLogin](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#userlogin) json object as the body. After checking the request body, the function checks to see if the user is in the database with [Gorm](https://github.com/go-gorm/gorm). If the user is in the database the given password from the request body is hashed, with [Bcrypt](https://pkg.go.dev/golang.org/x/crypto/bcrypt), and compared to the stored hash in the database. If the hashes match the user is logged in and assigned a new session cookie with [Gorilla/sessions](https://github.com/gorilla/sessions).
 #### Endpoint URL
 `/api/login`
 #### Request Body
-`userLogin` json object.
+[userLogin](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#userlogin) json object.
 ```
 {
 email: "email",
@@ -38,11 +38,11 @@ Or
 `"No session found", http.StatusNotFound`
 
 ## HandleRegister()
-HandleRegister() handles registering a new user. The function does not take any parameters and, expects a HTTP POST request. The request is expected to have a body that contains `userRegister` json object. The function does not return anything, but send an error message with either a `"Registration successfull"` message, or a `"Registration Failure"` message. The function hashes the given password with [Bcrypt](https://pkg.go.dev/golang.org/x/crypto/bcrypt) and stores an entry for the new user in the user_database database located in the `backend/data` directory, using [Gorm](https://github.com/go-gorm/gorm). The data is stored in the user table with the columns name, email, username, and hash. The format for this data can be seen in the `User` struct. The response is an error message either stating a failure or a success for registration.
+HandleRegister() handles registering a new user. The function does not take any parameters and, expects a HTTP POST request. The request is expected to have a body that contains [userRegister](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#userregister) json object. The function does not return anything, but send an error message with either a `"Registration successfull"` message, or a `"Registration Failure"` message. The function hashes the given password with [Bcrypt](https://pkg.go.dev/golang.org/x/crypto/bcrypt) and stores an entry for the new user in the user_database database located in the `backend/data` directory, using [Gorm](https://github.com/go-gorm/gorm). The data is stored in the user table with the columns name, email, username, and hash. The format for this data can be seen in the [User](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#user) struct. The response is an error message either stating a failure or a success for registration.
 #### Endpoint URL
 `/api/create-account`
 #### Request Body
-`userRegister` json object.
+[userRegister](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#userregister) json object.
 ```
 {
 name: "name",
@@ -61,14 +61,14 @@ Or
 The contract package includes methods that handle getting, creating, deleting, searching, and editing contracts. All of these methods will be able to be found in the the contract.go file located in the `/backend/src/_contract directory`. The storage of the contract databases is managed with [Gorm](https://github.com/go-gorm/gorm).
 
 ## HandleGetContract()
-HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a `Contract` json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
+HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
 #### Endpoint URL
 `/api/get-contract`
 #### Query Parameters
 Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `attorneyID`.
 `/api/get-contract?attorneyID=<name/ID of attorney>&cotractID=<contract ID>`
 #### Response Body
-The response will be in the form of a `Contract` json object.
+The response will be in the form of a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object.
 ```
 {
 ContractID: "contract_ID",
