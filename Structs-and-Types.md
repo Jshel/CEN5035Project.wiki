@@ -32,6 +32,8 @@ type User struct {
 ```
 ***
 # Contract Package
+
+### Cntract
 Struct used to manage indexable contract information. used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract).
 ```go
 type Contract struct {
