@@ -31,4 +31,26 @@ type User struct {
 }
 ```
 ***
-#c Contract Package
+# Contract Package
+Struct used to manage indexable contract information. used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract).
+```go
+type Contract struct {
+	ContractID   string `json:"contract_ID"`
+	ContractType string `json:"contract_type"`
+
+	DateCreated     string `json:"date_created"`
+	TerminationDate string `json:"termination_date"`
+
+	ValidSigniture bool `json:"valid_signiture"`
+
+	PaymentType string  `json:"payment_type"`
+	AmountPaid  float32 `json:"amount_paid"`
+	AmountOwed  float32 `json:"amount_owed"`
+
+	AttorneyName string `json:"attorney_name"`
+	AttorneyID   string `json:"attorney_ID"`
+
+	ClientName string `json:"client_name"`
+	ClientID   string `json:"client_ID"`
+}
+```
