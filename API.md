@@ -1,5 +1,5 @@
 # User Authentication
-There are a couple of methods that are used for user authentication. One initialization function, InitAuth(), and three http request handlers, HandleLogin(), HandleLogout(), and HandleRegister(). All of these methods can be found in the auth package in the auth.go file located in /backend/src/_auth. These functions handle user authentication along with the help of some third party libraries. Gorm is used for the database management, Gorilla is used for the session Management, and Bycrypt is used for the cryptography.
+There are a couple of methods that are used for user authentication. One initialization function, InitAuth(), and three http request handlers, HandleLogin(), HandleLogout(), and HandleRegister(). All of these methods can be found in the auth package in the auth.go file located in `/backend/src/_auth`. These functions handle user authentication along with the help of some third party libraries. Gorm is used for the database management, Gorilla is used for the session Management, and Bycrypt is used for the cryptography.
 
 ## InitAuth()
 InitAuth() is used to initialize the database for storing the users. The function takes in two parameters, `sqliteFile string`, and `debugSQL bool`. The function does not return anything.
@@ -21,14 +21,48 @@ email: "email",
 password: "password"
 }
 ```
-#### Response Body
-`Status` json object.
+#### Response 
+The response is an error message which results in a success or failure.
+`"Login successfull", http.statusOK`
+Or
+`"Password or username miss match", http.StatusNotFound`
+
+## HandleLogout()
+HandleLogout() handles logging the user out. The function does not take any parameters, and expects a HTTP GET request. The function does not return anything, but sends an error message with either a `"Successful logout"` message or a `"No session found"` message. Upon logout the session cookie is deleted.
+#### Endpoint URL
+'/api/logout'
+#### Response
+The response is an error message which results in a success or failure.
+`"Successful logout", http.statusOK`
+Or
+`"No session found", http.StatusNotFound`
+
+## HandleRegister()
+HandleRegister() handles registering a new user. The function does not take any parameters and, expects a HTTP POST request. The request is expected to have a body that contains `userRegister` json object. The function does not return anything, but send an error message with either a `"Registration successfull"` message, or a `"Registration Failure"` message. The function hashes the given password with Bycrypt and stores an entry for the new user in the user_database database, using Gorm. The data is stored in the user table with the columns name, email, username, and hash. The format for this data can be seen in the `User` struct. The response is an error message either stating a failure or a success for registration.
+#### Endpoint URL
+`/api/create-account`
+#### Request Body
+`userRegister` json object.
 ```
 {
-status: "status"
-message: "message"
+name: "name",
+email: "email",
+username: "username",
+password: "password"
 }
 ```
+#### Response
+The response is an error message which results in a success or failure.
+`"Registration successful", http.statusOK`
+Or
+`"Hash error or user conflict", http.StatusBadRequest`
+***
+# Contracts
+The contract package includes methods that handle getting, creating, deleting, searching, and editing contracts. All of these methods will be able to be found in the the contract.go file located in the `/backend/src/_contract directory`. The storage of the contract databases is managed with Gorm.
 
-
-
+## HandleGetContract()
+HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a `Contract` json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search.
+#### Endpoint URL
+`/api/get-contract`
+### Query Parameters
+Currently the query searches for contracts owned by the attorney with atternyID and 
