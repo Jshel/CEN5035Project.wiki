@@ -66,7 +66,7 @@ HandleGetContract() handles HTTP GET requests for contracts. The function does n
 `/api/get-contract`
 #### Query Parameters
 Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `attorneyID`.
-`/api/get-contract?attorneyID=<name/ID of attorney>&cotractID=<contract ID>'
+`/api/get-contract?attorneyID=<name/ID of attorney>&cotractID=<contract ID>`
 #### Response Body
 The response will be in the form of a `Contract` json object.
 ```
