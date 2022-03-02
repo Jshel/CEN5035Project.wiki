@@ -60,6 +60,14 @@ Or
 # Contracts
 The contract package includes methods that handle getting, creating, deleting, searching, and editing contracts. All of these methods will be able to be found in the the contract.go file located in the `/backend/src/_contract directory`. The storage of the contract databases is managed with [Gorm](https://github.com/go-gorm/gorm).
 
+## InitContractDB()
+InitContractDB() is used to initialize the database for storing the contracts. The function takes in two parameters, `sqliteFile string`, and `debugSQL bool`. The function does not return anything.
+#### Parameters
+`sqliteFile string`
+* sqliteFile is the name of the database. If the database does not exist the function will create a new one.
+`debugSQL bool`
+* debugSQL opens a new database for debugging.
+
 ## HandleGetContract()
 HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
 #### Endpoint URL
