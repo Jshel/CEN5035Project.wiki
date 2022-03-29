@@ -31,8 +31,8 @@ type User struct {
 # Contract Package
 
 ### Contract
-Struct used to manage indexable contract information. used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract).
-```go. New entries are created with [HandleFileUpload()](https://github.com/Jshel/CEN5035Project/wiki/API#handlefileupload).
+Struct used to manage indexable contract information. used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract). New entries are created with [HandleFileUpload()](https://github.com/Jshel/CEN5035Project/wiki/API#handlefileupload).
+```go
 type Contract struct {
 	ContractID   string `json:"contract_ID"`
 	ContractType string `json:"contract_type"`
