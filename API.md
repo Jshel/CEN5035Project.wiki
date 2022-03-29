@@ -103,3 +103,11 @@ The function currently takes in multiple parameters to initialize important info
 `/api/upload?contract_type=<contract type>&termination_date=<termination date>&payment_type=<payment type>&ammount_paid=<ammount paid>&ammount_owed=<ammount owed>&client_email=<client email>&client_name=<client name>`
 #### Response
 http status response, ok or error.
+
+## HandleFileDownload()
+HandleFileDownload() handles getting a contract from the database. The function does not accept any parameters but does expect two URL query parameters to search the database for the desired contract. The `contracts_database.db` database is queried with the URL parameters to get the file location of the contract. The query will throw an error if the contract doesn't exist. The response of the request will contain the contract.
+#### Query Parameters
+The function takes in two URL query parameters. The first is the 'attorney_email' as a string and the second is the `contract_id` as an eight digit hex string.   
+`/api/download?attorney_email=<attorney email>&contract_id=<contract id>`
+#### Response
+The PDF file of the desired contract, or an http StatusNotFound error.
