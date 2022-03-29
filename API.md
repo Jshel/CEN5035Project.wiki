@@ -100,6 +100,6 @@ HandleFileUpload() handles uploading a pdf file of the contract to the backend d
 `/api/upload'
 #### Query Parameters
 The function currently takes in multiple parameters to initialize important information about the uploaded contract. Ihe required fields are `contract_type` as a string, `termination_date` as a string, `payment_type` as a string, `ammount_paid` as a float64, `ammount_owed` as a float64, and `client_email` as a string.   
-`/api/upload?contract_type=<contract type>&termination_date=<termination date>&payment_type=<payment type>&ammount_paid=<ammount paid>&ammount_owed=<ammount owed>`
+`/api/upload?contract_type=<contract type>&termination_date=<termination date>&payment_type=<payment type>&ammount_paid=<ammount paid>&ammount_owed=<ammount owed>&client_email=<client email>`
 #### Response
 http status response, ok or error.
