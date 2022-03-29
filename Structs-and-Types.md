@@ -31,7 +31,7 @@ type User struct {
 # Contract Package
 
 ### Contract
-Struct used to manage indexable contract information. used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract). New entries are created with [HandleFileUpload()](https://github.com/Jshel/CEN5035Project/wiki/API#handlefileupload).
+Struct used to manage indexable contract information. used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract). New entries are created with [HandleFileUpload()](https://github.com/Jshel/CEN5035Project/wiki/API#handlefileupload). The contract itself is stored in `/backend/data/contract_store`, although the `ContractName` field contains the path to the contract for future lookup. This avoids storing the PDF file as a BLOB in the database.
 ```go
 type Contract struct {
 	ContractID   string `json:"contract_ID"`
