@@ -69,11 +69,11 @@ InitContractDB() is used to initialize the database for storing the contracts. T
 * debugSQL opens a new database for debugging.
 
 ## HandleGetContract()
-HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters but expects query parameters in the URL. The function will send a response with a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
+HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters, but expects query parameters in the URL. The function will send a response with a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
 #### Endpoint URL
 `/api/get-contract`
 #### Query Parameters
-Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `AttorneyName`.
+Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `AttorneyEmail`.
 `/api/get-contract?attorneyID=<name attorney>&cotractID=<contract ID>`
 #### Response Body
 The response will be in the form of a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object.
@@ -93,3 +93,13 @@ ClientName: "client_name",
 ClientID: "client_ID"
 }
 ```
+
+##HandleFileUpload()
+HandleFileUpload() handles uploading a pdf file of the contract to the backend database. The function does not accept any parameters but does expect a multipart form data and URL query parameters to initialize the entry for the uploaded contract. The uploaded file is stored in the `/backend/data/contract_store`. Along with storing the contract in the contract_store, an entry is made in the contracts_database.db database. The entry contains the filename of the contract so it can be located via a gorm query. This avoids storing the pdf file in the gorm database. If the URL queries or the file type is invalid an error is thrown. Apon a successful upload the function responds with and HTTP StatusOK.
+#### Endpoint URL
+`/api/upload'
+#### Query Parameters
+The function currently takes in multiple parameters to initialize important information about the uploaded contract. Ihe required fields are `contract_type` as a string, `termination_date` as a string, `payment_type` as a string, `ammount_paid` as a float64, `ammount_owed` as a float64, and `client_email` as a string.   
+`/api/upload?contract_type=<contract type>&termination_date=<termination date>&payment_type=<payment type>&ammount_paid=<ammount paid>&ammount_owed=<ammount owed>`
+#### Response
+http status response, ok or error.
