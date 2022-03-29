@@ -106,6 +106,8 @@ http status response, ok or error.
 
 ## HandleFileDownload()
 HandleFileDownload() handles getting a contract from the database. The function does not accept any parameters but does expect two URL query parameters to search the database for the desired contract. The `contracts_database.db` database is queried with the URL parameters to get the file location of the contract. The query will throw an error if the contract doesn't exist. The response of the request will contain the contract.
+#### Endpoint URL
+`/api/download`
 #### Query Parameters
 The function takes in two URL query parameters. The first is the 'attorney_email' as a string and the second is the `contract_id` as an eight digit hex string.   
 `/api/download?attorney_email=<attorney email>&contract_id=<contract id>`
