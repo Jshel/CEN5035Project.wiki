@@ -25,7 +25,7 @@ password: "password"
 The response is an error message which results in a success or failure.
 `"Login successfull", http.statusOK`
 Or
-`"Password or username miss match", http.StatusNotFound`
+`"Password or username miss match", http.StatusUnauthorized`
 
 ## HandleLogout()
 HandleLogout() handles logging the user out. The function does not take any parameters, and expects a HTTP GET request. The function does not return anything, but sends an error message with either a `"Successful logout"` message or a `"No session found"` message. Upon logout the session cookie is deleted.
