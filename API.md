@@ -95,7 +95,7 @@ ClientID: "client_ID"
 ```
 
 ## HandleFileUpload()   
-HandleFileUpload() handles uploading a pdf file of the contract to the backend database. The function does not accept any parameters but does expect a multipart form data and URL query parameters to initialize the entry for the uploaded contract. The uploaded file is stored in the `/backend/data/contract_store`. Along with storing the contract in the contract_store, an entry is made in the contracts_database.db database. The entry contains the filename of the contract so it can be located via a gorm query. This avoids storing the pdf file in the gorm database. If the URL queries or the file type is invalid an error is thrown. Apon a successful upload the function responds with and HTTP StatusOK.
+HandleFileUpload() handles uploading a pdf file of the contract to the backend database. The function does not accept any parameters but does expect a multipart form data and URL query parameters to initialize the entry for the uploaded contract. The uploaded file is stored in the `/backend/data/contract_store`. Along with storing the contract in the contract_store as a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object, an entry is made in the contracts_database.db database. The entry contains the filename of the contract so it can be located via a [Gorm](https://github.com/go-gorm/gorm) query. This avoids storing the pdf file in the [Gorm](https://github.com/go-gorm/gorm) database. If the URL queries or the file type is invalid an error is thrown. Apon a successful upload the function responds with and HTTP StatusOK.
 #### Endpoint URL
 `/api/upload'
 #### Query Parameters
