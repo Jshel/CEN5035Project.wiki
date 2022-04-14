@@ -68,3 +68,10 @@ type Message struct{
 	Time 	int64 `json:"time"`
 }
 ```
+### MessageList
+MessageList is a struct that contains a list of [Messages](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#message). This struct is used in [HandleGetMessage()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetmessage) to return a list of messages.
+```go
+type MessageList struct {
+	Messages []Message
+}
+```
