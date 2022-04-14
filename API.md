@@ -124,7 +124,28 @@ InitMessageDB() is used to initialize the database for storing messages. The fun
 `debugSQL bool`
 * debugSQL opens a new database for debugging.
 ## HandleGetMessage()
-HandleGetMessage() 
-
+HandleGetMessage() handles getting messages from the backed database. The function does not take any parameters, but it does expect three URL parameters: sender, receiver and n. n is the number of messages to get from the database. sender is who sent the message and receiver is who received the message. The function will trow an error if the messages can't be found. The function responds with either a JSON object containing all of the requested messages or a http.StatusNotFound error.
+#### Endpoint URL
+`/api/get-message`
+#### Query Parameters
+The function takes Three URL Query Parameters. The first parameter is the `sender` as a string. The second parameter is the `receiver` of the messages. Finally, the last parameter is `n` as an integer of amount of messages to retrieve.
+`/api/get-message?sender=<sender>&receiver=<receiver>&n=<number_of_messages>`
+#### Response
+The response of the function is a list of messages as a JSON encoding.
 ## HandleSendMessage()
+HandleSendMessage() handles sending a message to the database. The function does not take any parameters, but it does expect an HTTP POST request. The body of the post should contain form data with the sender, receiver, message body, and the time of the message. The time is an integer and should be in UNIX time. If the form is not in the correct format the function will respond with a `http.StatusBadRequest` error. Otherwise the function will respond with a `http.StatusOK` response and save the message to the `message_database.bd` database.
+#### Endpoint URL
+`/api/send-message`
+#### Request body
+Message JSON object.
+```json
+{
+	sender:      "sender",
+	receiver:    "receiver",
+	message:     "message",
+	time:        "time"
+}
+```
+#### Response
+The response is either `http.StatusOK` on success or `http.StatusBadRequest` on an error.
 
