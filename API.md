@@ -133,7 +133,7 @@ The function takes Three URL Query Parameters. The first parameter is the `sende
 #### Response
 The response of the function is a list of messages as a JSON encoding.
 ## HandleSendMessage()
-HandleSendMessage() handles sending a message to the database. The function does not take any parameters, but it does expect an HTTP POST request. The body of the post should contain form data with the sender, receiver, message body, and the time of the message. The time is an integer and should be in UNIX time. If the form is not in the correct format the function will respond with a `http.StatusBadRequest` error. Otherwise the function will respond with a `http.StatusOK` response and save the message to the `message_database.bd` database.
+HandleSendMessage() handles sending a message to the database. The function does not take any parameters, but it does expect an HTTP POST request. The body of the post should be a [Message](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#message) struct and contain form data with the sender, receiver, message body, and the time of the message. The time is an integer and should be in UNIX time. If the form is not in the correct format the function will respond with a `http.StatusBadRequest` error. Otherwise the function will respond with a `http.StatusOK` response and save the message to the `message_database.bd` database.
 #### Endpoint URL
 `/api/send-message`
 #### Request body
