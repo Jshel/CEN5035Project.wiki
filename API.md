@@ -112,4 +112,19 @@ HandleFileDownload() handles getting a contract from the database. The function 
 The function takes in two URL query parameters. The first is the 'attorney_email' as a string and the second is the `contract_id` as an eight digit hex string.   
 `/api/download?attorney_email=<attorney email>&contract_id=<contract id>`
 #### Response
-The PDF file of the desired contract, or an http StatusNotFound error.
+The PDF file of the desired contract, or an http StatusNotFound error.   
+# Messages
+The messages package includes methods that handle sending and receiving messages between users on the application. All of the methods and functionality can be found in the messages.go file located in the `/backend/src/_messages' directory. The storage of messages are handled by [Gorm](https://github.com/go-gorm/gorm).
+
+## InitMessageDB()
+InitMessageDB() is used to initialize the database for storing messages. The function takes in two parameters, `sqliteFile string`, and `debugSQL bool`. The function does not return anything.
+#### Parameters
+`sqliteFile string`
+* sqliteFile is the name of the database. If the database does not exist the function will create a new one.
+`debugSQL bool`
+* debugSQL opens a new database for debugging.
+## HandleGetMessage()
+HandleGetMessage() 
+
+## HandleSendMessage()
+
