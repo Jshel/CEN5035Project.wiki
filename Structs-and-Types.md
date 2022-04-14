@@ -54,3 +54,17 @@ type Contract struct {
 	ClientEmail string `json:"client_email"`
 }
 ```
+# Message package
+
+
+### Message
+Struct used to manage messages. Used in [HandleGetMessage()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetmessage) when a message or messages are retrieved from the database. The struct is also used in [HandleSendMessage()](https://github.com/Jshel/CEN5035Project/wiki/API#handlesendmessage) to create a message when a user sends a message to another. the struct has four different attributes. The `Sender` is the sender of the message. The `Receiver` is the receiver of the message. The `Message` is the body of the message. Finally, the `Time` is the UNIX time of when the message was created.
+
+```go
+type Message struct{
+	Sender	string `json:"sender"`
+	Receiver	string `json:"receiver"`
+	Message	string `json:"message"`
+	Time 	int64 `json:"time"`
+}
+```
