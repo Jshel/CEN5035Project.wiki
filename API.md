@@ -138,7 +138,7 @@ HandleSendMessage() handles sending a message to the database. The function does
 `/api/send-message`
 #### Request body
 Message JSON object.
-```json
+```
 {
 	sender:      "sender",
 	receiver:    "receiver",
