@@ -124,7 +124,7 @@ InitMessageDB() is used to initialize the database for storing messages. The fun
 `debugSQL bool`
 * debugSQL opens a new database for debugging.
 ## HandleGetMessage()
-HandleGetMessage() handles getting messages from the backed database. The function does not take any parameters, but it does expect three URL parameters: sender, receiver and n. n is the number of messages to get from the database. sender is who sent the message and receiver is who received the message. The function will trow an error if the messages can't be found. The function responds with either a JSON object containing all of the requested messages or a http.StatusNotFound error.
+HandleGetMessage() handles getting messages from the backed database. The function does not take any parameters, but it does expect three URL parameters: sender, receiver and n. n is the number of messages to get from the database. sender is who sent the message and receiver is who received the message. The function will trow an error if the messages can't be found. The function responds with either [MessageList](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#messagelist) JSON object containing all of the requested messages or a `http.StatusNotFound` error.
 #### Endpoint URL
 `/api/get-message`
 #### Query Parameters
