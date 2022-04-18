@@ -69,14 +69,14 @@ InitContractDB() is used to initialize the database for storing the contracts. T
 * debugSQL opens a new database for debugging.
 
 ## HandleGetContract()
-HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters, but expects query parameters in the URL. The function will send a response with a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. 
+HandleGetContract() handles HTTP GET requests for contracts. The function does not accept any parameters, but expects query parameters in the URL. The function will send a response with a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object which is a condensed contract containing important information that may be used for indexing and searching. If no contract exists than an error is sent stating that no contracts exist for the given search. the contracts are selected from the contracts_database.db database located in the `/backend/data` directory. If s "*" is supplied for the `contractID` then the function will respond with a `ContractList` JSON object containing all of the contracts owned by the specified attorney.
 #### Endpoint URL
 `/api/get-contract`
 #### Query Parameters
 Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `AttorneyEmail`.
 `/api/get-contract?attorneyID=<name attorney>&cotractID=<contract ID>`
 #### Response Body
-The response will be in the form of a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) json object.
+The response will be in the form of a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) JSON object, or in the form of a [ContractList]() JSON object.
 ```
 {
 ContractID: "contract_ID",
@@ -124,7 +124,7 @@ InitMessageDB() is used to initialize the database for storing messages. The fun
 `debugSQL bool`
 * debugSQL opens a new database for debugging.
 ## HandleGetMessage()
-HandleGetMessage() handles getting messages from the backed database. The function does not take any parameters, but it does expect three URL parameters: sender, receiver and n. n is the number of messages to get from the database. sender is who sent the message and receiver is who received the message. The function will trow an error if the messages can't be found. The function responds with either [MessageList](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#messagelist) JSON object containing all of the requested messages or a `http.StatusNotFound` error.
+HandleGetMessage() handles getting messages from the backed database. The function does not take any parameters, but it does expect three URL parameters: sender, receiver and n. n is the number of messages to get from the database. sender is who sent the message and receiver is who received the message. The function will throw an error if the messages can't be found. The function responds with either [MessageList](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#messagelist) JSON object containing all of the requested messages or a `http.StatusNotFound` error. There is the option to pass a "*" as either the sender or the receiver to act as a wildcard. If a "*" is provided as the receiver the function will return n messages for the specified sender no matter the receiver of the message. The same applies to the sender if the "*" is passed to the receiver.
 #### Endpoint URL
 `/api/get-message`
 #### Query Parameters
