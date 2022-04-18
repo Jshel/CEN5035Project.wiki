@@ -12,4 +12,8 @@ The Login Page component serves as the main portal to the users section of the w
 
 ## Create Account
 
-This page allows for the creation of a new account on the back-end. The create account form sends a HTTP Post request to the backend with the user data. If not other user is found then the account is created and the user is directed to the login page.
+This page allows for the creation of a new account on the back-end. The create account form sends a HTTP Post request to the backend with the user data. If not other user is found then the account is created and the user is directed to the login page. If the user already exists, then  a notification triggers similar to the login page.
+
+## Users (Lazy Loading)
+
+The users page is lazy loaded on the website. This ensured that the user page had its own module and was able to create custom routes on the fly when new users were created. The users page also receives lazy loaded data from the backend, such as number of contracts, list of contracts, user name, etc. This information is used to dynamically populate the website. 
