@@ -112,7 +112,16 @@ HandleFileDownload() handles getting a contract from the database. The function 
 The function takes in two URL query parameters. The first is the 'attorney_email' as a string and the second is the `contract_id` as an eight digit hex string.   
 `/api/download?attorney_email=<attorney email>&contract_id=<contract id>`
 #### Response
-The PDF file of the desired contract, or an http StatusNotFound error.   
+The PDF file of the desired contract, or an http StatusNotFound error.
+## HandleCountContracts()
+HandleCountContracts() counts the number of contracts an attorney currently has. The function takes no parameters, but expects a URL query containing the attorney email of the desired attorney. The function responds with an integer detailing how many contracts that attorney has.
+#### Endpoint URL
+`/api/count-contracts`
+#### Query Parameters
+The function takes one URL query parameter, the `attorney_email`.
+`/api/count-contracts?attorney_email=<attorney_email>`
+#### Response 
+The response is an integer detailing how many Contracts the queried attorney has.   
 # Messages
 The messages package includes methods that handle sending and receiving messages between users on the application. All of the methods and functionality can be found in the messages.go file located in the `/backend/src/_messages' directory. The storage of messages are handled by [Gorm](https://github.com/go-gorm/gorm).
 
@@ -131,7 +140,7 @@ HandleGetMessage() handles getting messages from the backed database. The functi
 The function takes Three URL Query Parameters. The first parameter is the `sender` as a string. The second parameter is the `receiver` of the messages. Finally, the last parameter is `n` as an integer of amount of messages to retrieve.
 `/api/get-message?sender=<sender>&receiver=<receiver>&n=<number_of_messages>`
 #### Response
-The response of the function is a list of messages as a JSON encoding.
+The response of the function is a list of messages in a JSON encoding.
 ## HandleSendMessage()
 HandleSendMessage() handles sending a message to the database. The function does not take any parameters, but it does expect an HTTP POST request. The body of the post should be a [Message](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#message) struct and contain form data with the sender, receiver, message body, and the time of the message. The time is an integer and should be in UNIX time. If the form is not in the correct format the function will respond with a `http.StatusBadRequest` error. Otherwise the function will respond with a `http.StatusOK` response and save the message to the `message_database.bd` database.
 #### Endpoint URL
@@ -149,3 +158,12 @@ Message JSON object.
 #### Response
 The response is either `http.StatusOK` on success or `http.StatusBadRequest` on an error.
 
+## HandleCountMessages()
+HandleCountMessages() counts the number of messages received by a particular attorney. The function takes no parameters, but expects a URL query containing the attorney email of the desired attorney. The function responds with an integer detailing how many messages that attorney has received.
+#### Endpoint URL
+`/api/count-messages`
+#### Query Parameters
+The function takes one URL query parameter, the `attorney_email`.
+`/api/count-messages?attorney_email=<attorney_email>`
+#### Response 
+The response is an integer detailing how many messages the queried attorney has received.
