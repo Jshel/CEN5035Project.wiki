@@ -1,5 +1,6 @@
 # Angular 12
 
-## Component Types:
+**## Component Types:**
 
-App Root: The App-Root component handles importing the Header,Body,and Footer
+## App Root: 
+The App-Root component handles importing the Header,Body,and Footer
