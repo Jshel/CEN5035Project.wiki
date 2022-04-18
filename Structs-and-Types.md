@@ -54,6 +54,13 @@ type Contract struct {
 	ClientEmail string `json:"client_email"`
 }
 ```
+### ContractList
+Struct used to manage a list of contracts. Used in [HandleGetContract()](https://github.com/Jshel/CEN5035Project/wiki/API#handlegetcontract) to return a list of contracts
+```go
+type ContractList struct {
+	Contracts []Contract
+}
+```
 # Message package
 
 
