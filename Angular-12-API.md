@@ -1,4 +1,15 @@
-# Component Types:
+# Component Types
 
-## App Root: 
-The App-Root component handles importing the Header,Body,and Footer
+## App Root
+The App-Root component handles importing the Header,Body,and Footer. App-Root also handles the basic loading of the cookie information from the go backend. It sends an HTTP Get request for the current session if available. If available, the information is stored on in the GlobalComponent file effectively as a cookie and the page is redirected to the user page.
+
+## Header
+The header component serves as the Navbar at the top of the page. If the GlobalComponent contains session information, the Navbar replaces the Login button for a Logout.
+
+## Login Page
+
+The Login Page component serves as the main portal to the users section of the website. There is a login button that sends an HTTP Post request to the backend and triggers either a success or fail notification depending on back-end response.
+
+## Create Account
+
+This page allows for the creation of a new account on the back-end. The create account form sends a HTTP Post request to the backend with the user data. If not other user is found then the account is created and the user is directed to the login page.
