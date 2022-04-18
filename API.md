@@ -76,7 +76,7 @@ HandleGetContract() handles HTTP GET requests for contracts. The function does n
 Currently the function queries for a specific contract, `contractID`, owned by a specific attorney, `AttorneyEmail`.
 `/api/get-contract?attorneyID=<name attorney>&cotractID=<contract ID>`
 #### Response Body
-The response will be in the form of a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) JSON object, or in the form of a [ContractList]() JSON object.
+The response will be in the form of a [Contract](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contract) JSON object, or in the form of a [ContractList](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#contractlist) JSON object.
 ```
 {
 ContractID: "contract_ID",
