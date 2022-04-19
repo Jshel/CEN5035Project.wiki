@@ -57,6 +57,8 @@ The response is an error message which results in a success or failure.
 Or
 `"Hash error or user conflict", http.StatusBadRequest`
 ***
+## GetUserEmail()
+GetUserEmail()
 # Contracts
 The contract package includes methods that handle getting, creating, deleting, searching, and editing contracts. All of these methods will be able to be found in the the contract.go file located in the `/backend/src/_contract directory`. The storage of the contract databases is managed with [Gorm](https://github.com/go-gorm/gorm).
 
