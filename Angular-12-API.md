@@ -20,8 +20,8 @@ The users page is lazy loaded on the website. This ensured that the user page ha
 
 ## Analytics Card
 
-The Analytics Card components are the individual counts from each of messages and contracts for the current attorney. That information is then displayed to the user through the analytics card. This component uses the HandleCountContracts and count messages to populate the card.
+The Analytics Card components are the individual counts from each of messages and contracts for the current attorney. That information is then displayed to the user through the analytics card. This component uses the `/api/count-messages` endpoint to populate the card.
 
 ## Field List
 
-This Field List component contains all the structuring for the list of contracts and messages. This components are dynamically populated and utilizes the handle `/api/count-messages`
+This Field List component contains all the structuring for the list of contracts and messages. This components are dynamically populated and utilizes the handle 
