@@ -17,3 +17,11 @@ This page allows for the creation of a new account on the back-end. The create a
 ## Users (Lazy Loading)
 
 The users page is lazy loaded on the website. This ensured that the user page had its own module and was able to create custom routes on the fly when new users were created. The users page also receives lazy loaded data from the backend, such as number of contracts, list of contracts, user name, etc. This information is used to dynamically populate the website. 
+
+## Analytics Card
+
+The Analytics Card components are the individual counts from each of messages and contracts for the current attorney. That information is then displayed to the user through the analytics card. This component uses the HandleCountContracts and count messages to populate the card.
+
+## Field List
+
+This Field List component contains all the structuring for the list of contracts and messages. This components are dynamically populated and utilizes the handle `/api/count-messages`
