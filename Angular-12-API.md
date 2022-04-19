@@ -24,4 +24,4 @@ The Analytics Card components are the individual counts from each of messages an
 
 ## Field List
 
-This Field List component contains all the structuring for the list of contracts and messages. This components are dynamically populated and utilizes the handle 
+This Field List component contains all the structuring for the list of contracts and messages. These components are dynamically populated and utilizes the `/api/get-message` with the `get n` parameter. The response is parsed and populated into rows of the field list element.
