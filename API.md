@@ -61,16 +61,6 @@ Or
 HandleRegister() handles incorporated user sessions or cookies and keep track of all active users that are logged in to the website. The function does not take any parameters and, expects an HTTP GET request. The function excepted to receive a GET request. If there is a user active, it will return a successful HTTP status and otherwise it will throw an error, with an error message "No session found for user (user's email)". This helps us keep track of all the active user sessions in the backend. This was implemented using the gorilla sessions library in GOlang.
 #### Endpoint URL
 `/api/getuser`
-#### Request Body
-[userRegister](https://github.com/Jshel/CEN5035Project/wiki/Structs-and-Types#userregister) json object.
-```
-{
-name: "name",
-email: "email",
-username: "username",
-password: "password"
-}
-```
 #### Response
 The response is an error message which results in a success or failure.
 `"Session found for user {user's email}", http.statusOK`
