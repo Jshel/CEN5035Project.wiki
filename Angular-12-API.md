@@ -49,3 +49,6 @@ After searching for and finding a contract, the user can click the "View" button
 ## View Message
 
 After searching for and finding a message, the user can click the "View" button next to the given message to view its contents in a Bulma modal.
+
+![viewMessage](https://user-images.githubusercontent.com/32618925/164354883-bee4b089-2114-4d63-afdb-1eac242d6ae5.gif)
+
