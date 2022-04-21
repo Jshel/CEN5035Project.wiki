@@ -14,8 +14,6 @@ The Login Page component serves as the main portal to the users section of the w
 
 ![signin](https://user-images.githubusercontent.com/32618925/164353119-3d30f01d-baeb-4b67-9d22-3bcb9f254cc8.gif)
 
-![sendmessage](https://user-images.githubusercontent.com/32618925/164354393-e83d61ad-1299-4025-a336-582feeba21d7.gif)
-
 This page allows for the creation of a new account on the back-end. The create account form sends a HTTP Post request at the endpoint `/api/create-account` to the backend with the user data. If not other user is found then the account is created and the user is directed to the login page. If the user already exists, then  a notification triggers similar to the login page.
 
 ## Users (Lazy Loading)
