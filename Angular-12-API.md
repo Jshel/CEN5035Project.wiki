@@ -44,6 +44,8 @@ By clicking "Send Contracts", the user can visit a form to fill in data for a gi
 
 After searching for and finding a contract, the user can click the "View" button next to the given contract to open up the PDF of that contract.
 
+![viewContract](https://user-images.githubusercontent.com/32618925/164354798-f1767a87-c87b-4bd1-acfa-5dc3979a0b94.gif)
+
 ## View Message
 
 After searching for and finding a message, the user can click the "View" button next to the given message to view its contents in a Bulma modal.
