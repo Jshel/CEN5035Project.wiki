@@ -14,6 +14,8 @@ The Login Page component serves as the main portal to the users section of the w
 
 ![signin](https://user-images.githubusercontent.com/32618925/164353119-3d30f01d-baeb-4b67-9d22-3bcb9f254cc8.gif)
 
+![sendmessage](https://user-images.githubusercontent.com/32618925/164354393-e83d61ad-1299-4025-a336-582feeba21d7.gif)
+
 This page allows for the creation of a new account on the back-end. The create account form sends a HTTP Post request at the endpoint `/api/create-account` to the backend with the user data. If not other user is found then the account is created and the user is directed to the login page. If the user already exists, then  a notification triggers similar to the login page.
 
 ## Users (Lazy Loading)
@@ -26,13 +28,19 @@ The Analytics Card components are the individual counts from each of messages an
 
 ## Field List
 
-This Field List component contains all the structuring for the list of contracts and messages. These components are dynamically populated and utilizes the `/api/get-message` with the `get n` parameter. The response is parsed and populated into rows of the field list element.
+This Field List component contains all the structuring for the list of contracts and messages. These components are dynamically populated and utilizes the `/api/get-message` with the `get n` parameter. The response is parsed and populated into rows of the field list element. This is used for searching for contracts and messages.
+
+![searchContract](https://user-images.githubusercontent.com/32618925/164354587-9e7ef218-8c8c-4b66-9de0-f4131e7168a3.gif)
+
+![searchmessage](https://user-images.githubusercontent.com/32618925/164354547-c2fbcf5d-0f8f-472f-8ede-3048f13ecc25.gif)
 
 ## Uploading Contracts and Messages
 
 By clicking "Send Contracts", the user can visit a form to fill in data for a given contract. They can then click "Send" to add the contract to the backend database. The same can be done for messages.
 
 ![contractForm](https://user-images.githubusercontent.com/32618925/164354208-f44a94c5-3b4c-4947-8dfc-678834224ce8.gif)
+
+![sendmessage](https://user-images.githubusercontent.com/32618925/164354618-78da4df0-1346-421f-9d42-6cec367f2196.gif)
 
 ## View Contract
 
