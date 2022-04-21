@@ -12,6 +12,8 @@ The Login Page component serves as the main portal to the users section of the w
 
 ## Create Account
 
+![signin](https://user-images.githubusercontent.com/32618925/164353119-3d30f01d-baeb-4b67-9d22-3bcb9f254cc8.gif)
+
 This page allows for the creation of a new account on the back-end. The create account form sends a HTTP Post request at the endpoint `/api/create-account` to the backend with the user data. If not other user is found then the account is created and the user is directed to the login page. If the user already exists, then  a notification triggers similar to the login page.
 
 ## Users (Lazy Loading)
@@ -29,6 +31,8 @@ This Field List component contains all the structuring for the list of contracts
 ## Uploading Contracts and Messages
 
 By clicking "Send Contracts", the user can visit a form to fill in data for a given contract. They can then click "Send" to add the contract to the backend database. The same can be done for messages.
+
+![contractForm](https://user-images.githubusercontent.com/32618925/164354208-f44a94c5-3b4c-4947-8dfc-678834224ce8.gif)
 
 ## View Contract
 
