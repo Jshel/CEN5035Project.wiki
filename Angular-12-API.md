@@ -25,3 +25,15 @@ The Analytics Card components are the individual counts from each of messages an
 ## Field List
 
 This Field List component contains all the structuring for the list of contracts and messages. These components are dynamically populated and utilizes the `/api/get-message` with the `get n` parameter. The response is parsed and populated into rows of the field list element.
+
+## Uploading Contracts and Messages
+
+By clicking "Send Contracts", the user can visit a form to fill in data for a given contract. They can then click "Send" to add the contract to the backend database. The same can be done for messages.
+
+## View Contract
+
+After searching for and finding a contract, the user can click the "View" button next to the given contract to open up the PDF of that contract.
+
+## View Message
+
+After searching for and finding a message, the user can click the "View" button next to the given message to view its contents in a Bulma modal.
